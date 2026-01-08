@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-sm navbar-dark" style="background-color:#714400;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href=""> Peintre</a>
+      @if(a.isConnected){
+<button class="navbar-toggler" type="button" data-bs-toggle= "collapse" 
+data-bs-target="navbarNavAltMarkup" 
+aria-controls= 
+"navbarNavAltMarkup" 
+aria-expanded="false" 
+aria-label="Toggle 
+navigation"> 
+<span class="navbar-toggler-icon"></span> 
+</button> 
+<div class="collapse navbar-collapse" id="navbarNavAltMarkup"> 
+<div class="navbar-nav"> 
+        <a class="nav-link" routerLink="/materiels">Matériels</a>
+        @if(a.testerAdmin()){
+        <a class="nav-link" routerLink="/add-materiel">Ajouter Matériel</a>
+        }
+        <a class="nav-link"  routerLink="/search-materiel" >Recherche Matériel</a> 
+<a class="nav-link">[{{a.userCourant}}]</a> 
+<a class="nav-link" (click)="a.disconnect()">Deconnxion</a> 
+</div> 
+</div> 
+}
+  </div>
+</nav>
+

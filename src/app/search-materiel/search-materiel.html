@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h1>Recherche de matériel</h1>
+      
+      <form name="f1">
+        Choisir un critère de recherche :
+        <input type="radio" [(ngModel)]="critere" name="critere" value="nom" (change)="chercherParNom(nomRecherche)">
+        par nom
+        <input type="radio" [(ngModel)]="critere" name="critere" value="type" (change)="chercherParType(typeRecherche)">
+        par type
+        <input type="radio" [(ngModel)]="critere" name="critere" value="couleur" (change)="chercherParCouleur()">
+        par couleur
+      </form><br>
+      
+      <form name="f2">
+        @switch(critere) {
+          @case('nom') {
+            <div class="form-group row">
+              <label class="col-sm-3 col-form-label">Nom du matériel à chercher :</label>
+              <div class="col-sm-4">
+                <input type="text" class="form-control" 
+                       #nomInput
+                       (keyup)="chercherParNom(nomInput.value)">
+              </div>
+            </div>
+          }
+          
+          @case('type') {
+            <div class="form-group row">
+              <label class="col-sm-3 col-form-label">Type du matériel à chercher :</label>
+              <div class="col-sm-4">
+                <input type="text" class="form-control" 
+                       #typeInput
+                       (keyup)="chercherParType(typeInput.value)">
+              </div>
+            </div>
+          }
+          
+          @case('couleur') {
+            <div class="form-group row">
+              <label class="col-sm-2 col-form-label">Couleur :</label>
+              <div class="col-sm-4">
+                <select class="form-control" 
+                        [(ngModel)]="couleurRecherche" 
+                        name="couleurRecherche"
+                        (change)="chercherParCouleur()">
+                  <option value="">Toutes les couleurs</option>
+                  @for (c of tab_couleurs; track c) {
+                    <option [value]="c">{{c}}</option>
+                  }
+                </select>
+              </div>
+            </div>
+          }
+        }
+      </form><br>
+
+      <table width="100%">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Couleur</th>
+            <th>Origine</th>
+            <th>Prix</th>
+            <th>Date d'achat</th>
+            <th>Stock</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          @for (m of list_materiel; track m.id) {
+            <tr>
+              <td>{{m.id}}</td>
+              <td>{{m.nom | uppercase}}</td>
+              <td>{{m.type}}</td>
+              <td>{{m.couleur}}</td>
+              <td>{{m.origine}}</td>
+              <td>{{m.prix | number:'1.2'}}</td>
+              <td>{{m.dateAchat | date:'dd/MM/yyyy'}}</td>
+              <td>{{toString(m.stock)}}</td>
+            </tr>
+          }
+          @empty {
+            <tr>
+              <td colspan="8">Aucun matériel trouvé</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

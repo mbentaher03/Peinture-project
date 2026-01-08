@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h1>Liste du matériel de peintre</h1>
+      <table width="100%">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Couleur</th>
+            <th>Pays</th>
+            <th>Prix</th>
+            <th>Date d'achat</th>
+            <th>Stock</th>
+            <th>Catégorie</th>
+            @if(au.testerAdmin()){
+            <th>Action</th>
+            }
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (m of tab_materiel; track m.id) {
+            <tr>
+              <td>{{m.id}}</td>
+              <td>{{m.nom | uppercase}}</td>
+              <td>{{m.type}}</td>
+              <td>{{m.couleur}}</td>
+              <td>{{m.origine}}</td> 
+              <td>{{m.prix | number:'1.2'}}</td>
+              <td>{{m.dateAchat | date:'dd/MM/yyyy'}}</td>
+              <td>{{toString(m.stock)}}</td>
+              <td> 
+                @if (m.prix >= 50) {
+                  <span [ngStyle]="luxeStyle">Luxe</span>
+                } @else if (m.prix <= 25) {
+                  <span [ngStyle]="comStyle">Commercial</span>
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              @if(au.testerAdmin()){
+                <td>
+                  <a class="btn btn-danger" (click)="suppMateriel(m)">
+                    <img src="delete.png" height="32" width="32">
+                  </a>
+                  <a class="btn btn-warning" [routerLink]="['/updateMateriels',m.id]">
+                    <img src="edit.png" height="32" width="32">
+                  </a>
+                </td>
+              }
+            </tr>
+          }
+          @empty {
+            <tr>
+              <td colspan="10">Aucun matériel trouvé</td> <!-- Changé de 8 à 10 colonnes -->
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

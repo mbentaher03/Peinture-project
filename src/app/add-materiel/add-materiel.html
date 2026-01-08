@@ -1,0 +1,76 @@
+<div class="container mt-4">
+
+  <h2>Ajouter un Matériel</h2>
+
+  <form>
+
+    <div class="row">
+
+      <!-- ID -->
+      <div class="col-sm-2">
+        <label>Identifiant</label>
+        <input type="number" class="form-control"
+               [(ngModel)]="newMateriel.id" name="id">
+      </div>
+
+      <!-- Nom -->
+      <div class="col-sm-4">
+        <label>Nom</label>
+        <input type="text" class="form-control"
+               [(ngModel)]="newMateriel.nom" name="nom">
+      </div>
+
+      <!-- Type -->
+      <div class="col-sm-4">
+        <label>Type</label>
+        <input type="text" class="form-control"
+               [(ngModel)]="newMateriel.type" name="type">
+      </div>
+
+            <!-- Origine -->
+      <div class="col-sm-4 mt-3">
+        <label>Origine</label>
+        <select class="form-control"
+                [(ngModel)]="newMateriel.origine" name="origine">
+          @for (elem of tab_origine; track elem) {
+            <option [value]="elem">{{ elem }}</option>
+          }
+        </select>
+      </div>
+
+    </div>
+
+      <!-- Prix -->
+      <div class="col-sm-4 mt-3">
+        <label>Prix</label>
+        <input type="number" class="form-control"
+               [(ngModel)]="newMateriel.prix" name="prix">
+      </div>
+
+      <!-- Stock (Select) -->
+      <div class="col-sm-2 mt-3">
+        <label>Stock</label>
+        <select class="form-control"
+                [(ngModel)]="newMateriel.stock" name="stock">
+          <option [value]="true">Oui</option>
+          <option [value]="false">Non</option>
+        </select>
+      </div>
+
+      <!-- Date Achat -->
+      <div class="col-sm-3 mt-3">
+        <label>Date d'achat</label>
+        <input type="date" class="form-control"
+               [(ngModel)]="newMateriel.dateAchat" name="dateAchat">
+      </div>
+
+    <!-- Submit Button -->
+    <div class="mt-4">
+      <button type="submit" class="btn btn-success"
+              (click)="ajouterMarterial()">
+        Ajouter
+      </button>
+    </div>
+
+  </form>
+</div>

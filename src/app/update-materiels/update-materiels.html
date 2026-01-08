@@ -1,0 +1,64 @@
+<div class="container"> 
+<h2>Modifier une voiture</h2>   
+<form > 
+<div class="col-sm-2 col-md-2 col-lg-2"> 
+<label>Identifiant</label> 
+<input 
+type="number" 
+class="form-control" 
+[(ngModel)]="mCourante.id" 
+name="id" read only> 
+</div>
+ <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>nom</label> 
+   <input type="text" class="form-control" [(ngModel)]="mCourante.nom" 
+name="nom"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>type</label> 
+   <input type="text" class="form-control" [(ngModel)]="mCourante.type" 
+name="type"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+   <label>Couleur</label> 
+   <select class="form-control" [(ngModel)]="mCourante.couleur" name="couleur" > 
+    @for (c of tab_color; track c) { 
+    <option [value]="c"> {{c}} </option> 
+    } 
+   </select> 
+
+
+  </div> 
+      <div class="col-sm-4 mt-3">
+        <label>Origine</label>
+        <select class="form-control"
+                [(ngModel)]="mCourante.origine" name="origine">
+          @for (elem of tab_origine; track elem) {
+            <option [value]="elem">{{ elem }}</option>
+          }
+        </select>
+      </div>
+      
+      
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+   <label>date D Achat</label> 
+   <input type="date" class="form-control" [(ngModel)]="mCourante.dateAchat" 
+name="dateAchat"> 
+  </div> 
+  <div class=" col-sm-4 col-md-4 col-lg-4"> 
+   <label>Prix (DT)</label> 
+   <input type="number" class="form-control" [(ngModel)]="mCourante.prix" 
+name="prix"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+    <label>Disponible De Stock </label> 
+    <select class="form-control form-control-lg" [(ngModel)]="mCourante.stock" name="stock"> 
+      <option [value]="true"> Oui </option> 
+      <option [value]="false"> Non </option> 
+    </select> 
+  </div><br> 
+  <div class="mt-8"> 
+   <button type="submit" class="btn btn-success" (click)="modifMatieriel()"> Modifier</button> 
+  </div> 
+ </form> 
+</div> 
